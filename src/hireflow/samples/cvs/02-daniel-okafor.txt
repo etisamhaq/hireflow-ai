@@ -1,0 +1,12 @@
+Daniel Okafor
+daniel.okafor@example.com
+
+Python Developer, 3 years
+
+Experience
+- Agency (2023-now): REST APIs with Flask and FastAPI for client projects; PostgreSQL and SQLite. Deployed on Heroku and later on GCP Cloud Run. Writes unit tests with pytest.
+- Internship (2022): Data cleaning scripts in pandas.
+
+Skills: Python, FastAPI, Flask, PostgreSQL, Docker, GCP, pytest, Git
+Education: Self-taught, several online courses
+Note: took a one-year break in 2021 to care for a family member.

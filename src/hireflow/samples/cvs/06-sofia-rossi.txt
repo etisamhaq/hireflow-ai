@@ -1,0 +1,10 @@
+Sofia Rossi
+sofia.rossi@example.com | sofiarossi.dev
+
+Platform Engineer, 4 years
+
+Experience
+- SaaS company (2022-now): Python microservices (FastAPI, asyncio), PostgreSQL with read replicas, Redis caching. Built the CI/CD pipeline (GitHub Actions, Docker, Azure). Wrote the team's testing guidelines.
+- Consultancy (2021-2022): Python automation and internal APIs.
+
+Skills: Python, asyncio, FastAPI, PostgreSQL, Redis, Docker, Azure, pytest, CI/CD

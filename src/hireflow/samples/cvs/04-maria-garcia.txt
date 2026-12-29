@@ -1,0 +1,13 @@
+Maria Garcia
+maria.garcia@example.com | +34 600 123 456
+Date of birth: 12/03/1988
+Nationality: Spanish
+Marital status: Married
+
+Backend and Data Engineer, 8 years
+
+Experience
+- Health tech (2019-now): Python services with FastAPI; event pipelines with Kafka; PostgreSQL and TimescaleDB. Runs services on Kubernetes (EKS). Mentors three engineers. On-call lead.
+- Telecom (2016-2019): Java and Python ETL jobs, Airflow, Oracle to Postgres migration.
+
+Skills: Python, FastAPI, PostgreSQL, Kafka, Airflow, Kubernetes, AWS, pytest, observability (Prometheus, Grafana)

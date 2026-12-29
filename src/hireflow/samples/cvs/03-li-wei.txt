@@ -1,0 +1,11 @@
+Li Wei
+li.wei@example.com | linkedin.com/in/liwei
+
+Frontend Engineer, 5 years
+
+Experience
+- E-commerce (2020-now): React and TypeScript storefront, design system, performance work. Some Node.js API work.
+- Startup (2019-2020): Vue.js dashboards.
+
+Skills: React, TypeScript, Next.js, CSS, Jest, Node.js
+Interested in moving to backend work.

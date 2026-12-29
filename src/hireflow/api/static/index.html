@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HireFlow</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>HireFlow</div>
+    <nav aria-label="Views">
+      <button data-view="jobs" class="active">Jobs</button>
+      <button data-view="apply">Apply</button>
+      <button data-view="inbox">Inbox</button>
+      <button data-view="ops">Ops</button>
+    </nav>
+    <a class="temporal-link" id="temporal-link" href="http://localhost:8233" target="_blank" rel="noopener">Temporal UI</a>
+  </header>
+
+  <main>
+    <section id="view-jobs" class="view">
+      <aside class="jobs-side">
+        <div class="side-head">
+          <h2>Jobs</h2>
+          <button class="ghost" id="new-job-btn">New job</button>
+        </div>
+        <ul id="job-list" class="job-list"></ul>
+      </aside>
+      <div class="job-main" id="job-main">
+        <p class="empty">Create a job to start. The job agent writes the description and the screening rubric.</p>
+      </div>
+    </section>
+
+    <section id="view-apply" class="view" hidden>
+      <div class="narrow">
+        <h1>Apply for a job</h1>
+        <p class="lead">Submitting twice with the same email reaches the same workflow, so it's reported as a duplicate (Update-With-Start).</p>
+        <form id="apply-form" class="form">
+          <label>Job <select name="job_id" required></select></label>
+          <div class="row">
+            <label>Full name <input name="name" required minlength="2"></label>
+            <label>Email <input name="email" type="email" required></label>
+          </div>
+          <label>CV <textarea name="cv_text" rows="12" required minlength="50"></textarea></label>
+          <div class="samples" id="sample-list" aria-label="Sample CVs"></div>
+          <button type="submit">Submit application</button>
+          <p class="msg" id="apply-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-inbox" class="view" hidden>
+      <aside class="jobs-side">
+        <div class="side-head"><h2>Inboxes</h2></div>
+        <p class="hint">Every email the workflows sent. Answer as that person.</p>
+        <ul id="people" class="job-list"></ul>
+      </aside>
+      <div class="job-main" id="emails"></div>
+    </section>
+
+    <section id="view-ops" class="view" hidden>
+      <div class="ops">
+        <div class="panel">
+          <h2>Simulate failures</h2>
+          <p class="hint">Turn one on, then watch the retries, fallbacks and compensations in the Temporal UI.</p>
+          <ul id="faults" class="toggles"></ul>
+        </div>
+        <div class="panel">
+          <h2>Schedules</h2>
+          <p class="hint">Created by <code>uv run hireflow-schedules</code>. Trigger one now to see it run.</p>
+          <ul id="schedules" class="toggles"></ul>
+        </div>
+        <div class="panel wide">
+          <h2>Audit trail</h2>
+          <p class="hint">Written by a worker interceptor for every activity: which agent used which model, and how many tokens.</p>
+          <div class="table-wrap"><table id="audit"></table></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-body" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <button class="close" id="drawer-close" aria-label="Close">×</button>
+      <div id="drawer-content"></div>
+    </div>
+  </div>
+
+  <dialog id="job-dialog">
+    <form id="job-form" class="form" method="dialog">
+      <h2>New job</h2>
+      <label>Title <input name="title" required value="Backend Engineer (Python)"></label>
+      <label>Recruiter notes <textarea name="notes" rows="5" required>We need a backend engineer to build APIs for our AI products. Must have: 3+ years of Python, FastAPI, PostgreSQL, testing. Nice to have: Docker, a cloud platform, async Python, CI/CD. Hybrid in Lahore.</textarea></label>
+      <div class="row">
+        <label>Salary from <input name="salary_min" type="number" required value="60000"></label>
+        <label>to <input name="salary_max" type="number" required value="90000"></label>
+        <label>Currency <input name="currency" value="USD"></label>
+      </div>
+      <div class="row">
+        <label>Recruiter <input name="recruiter" type="email" required value="rita@linkedmatrix.example"></label>
+        <label>Hiring manager <input name="hiring_manager" type="email" required value="hamid@linkedmatrix.example"></label>
+      </div>
+      <label>Interviewers (comma separated) <input name="interviewers" required value="ana@linkedmatrix.example, bilal@linkedmatrix.example"></label>
+      <div class="actions">
+        <button type="button" class="ghost" id="job-cancel">Cancel</button>
+        <button type="submit">Create job</button>
+      </div>
+      <p class="msg" id="job-msg" role="status"></p>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

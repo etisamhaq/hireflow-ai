@@ -11,6 +11,7 @@ from datetime import timedelta
 
 from temporalio.client import (
     Schedule,
+    ScheduleOverlapPolicy,
     ScheduleActionStartWorkflow,
     ScheduleAlreadyRunningError,
     ScheduleIntervalSpec,
@@ -19,7 +20,6 @@ from temporalio.client import (
     ScheduleUpdate,
     ScheduleUpdateInput,
 )
-from temporalio.client import ScheduleOverlapPolicy
 
 from hireflow.client import connect
 from hireflow.config import get_settings
@@ -27,19 +27,20 @@ from hireflow.config import get_settings
 
 def schedules() -> dict[str, Schedule]:
     s = get_settings()
-    day = timedelta(seconds=s.seconds_per_day)
-    policy = SchedulePolicy(overlap=ScheduleOverlapPolicy.SKIP, catchup_window=day)
+    # Real intervals (not the demo's fast "day"), so they don't flood the inbox. Use "Run now"
+    # in the Ops page, or `temporal schedule trigger`, to run one on demand.
+    policy = SchedulePolicy(overlap=ScheduleOverlapPolicy.SKIP, catchup_window=timedelta(hours=1))
     return {
         "hireflow-daily-digest": Schedule(
             action=ScheduleActionStartWorkflow("PipelineDigestWorkflow", id="hireflow-digest",
                                                task_queue=s.task_queue),
-            spec=ScheduleSpec(intervals=[ScheduleIntervalSpec(every=day)]),
+            spec=ScheduleSpec(intervals=[ScheduleIntervalSpec(every=timedelta(hours=24))]),
             policy=policy,
         ),
         "hireflow-sla-watch": Schedule(
             action=ScheduleActionStartWorkflow("SlaWatchWorkflow", 3.0, id="hireflow-sla",
                                                task_queue=s.task_queue),
-            spec=ScheduleSpec(intervals=[ScheduleIntervalSpec(every=day / 4)]),
+            spec=ScheduleSpec(intervals=[ScheduleIntervalSpec(every=timedelta(hours=1))]),
             policy=policy,
         ),
     }

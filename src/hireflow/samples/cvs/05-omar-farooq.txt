@@ -1,0 +1,11 @@
+Omar Farooq
+omar.farooq@example.com
+
+Junior Software Engineer, 1 year
+
+Experience
+- Software house (2025-now): Bug fixes in a Django monolith, writing small API endpoints, some SQL.
+- Final-year project: Chat app with FastAPI websockets and MongoDB.
+
+Skills: Python, Django, FastAPI (basic), MySQL, Git
+Education: BS Software Engineering, 2025

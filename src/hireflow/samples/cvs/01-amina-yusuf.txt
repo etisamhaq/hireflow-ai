@@ -1,0 +1,11 @@
+Amina Yusuf
+amina.yusuf@example.com | +44 7700 900123 | github.com/aminay
+
+Senior Backend Engineer, 6 years
+
+Experience
+- Fintech scale-up (2021-now): Built payment APIs in Python with FastAPI and PostgreSQL serving 2M requests a day. Moved services to AWS ECS with Terraform. Introduced contract tests and raised coverage from 40% to 85%.
+- Logistics company (2018-2021): Django and Celery backend for route planning. Designed the Postgres schema and query tuning that cut report time from 40 s to 3 s.
+
+Skills: Python, FastAPI, Django, PostgreSQL, Redis, Celery, Docker, AWS, Terraform, pytest, GitHub Actions
+Education: BSc Computer Science
