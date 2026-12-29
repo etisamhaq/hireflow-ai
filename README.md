@@ -2,7 +2,7 @@
 
 A multi-agent hiring pipeline built on [Temporal](https://temporal.io). AI agents screen CVs, schedule interviews, write interview kits, summarise feedback and draft offers. People make every decision. Temporal keeps each candidate's journey alive for days or weeks, through crashes, restarts and long waits.
 
-It's a learning project. It uses the important Temporal features for agentic AI, each one for a real reason, and every feature has a short doc in [`docs/`](docs/README.md).
+It's a learning project. It uses the important Temporal features for agentic AI, each one for a real reason, and every feature has a short doc in [`docs/`](docs/README.md). New to Temporal? Read [Temporal in 5 minutes](docs/temporal-in-5-minutes.md) and the [glossary](docs/glossary.md).
 
 ![Architecture](docs/architecture.svg)
 

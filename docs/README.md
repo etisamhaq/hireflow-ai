@@ -1,5 +1,7 @@
 # HireFlow docs
 
+New to Temporal? Start with [Temporal in 5 minutes](temporal-in-5-minutes.md), and keep the [glossary](glossary.md) open for any unfamiliar word.
+
 Each page explains one Temporal concept, why HireFlow needs it, and where to find it in the code.
 
 | # | Concept | Page |
